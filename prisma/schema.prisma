@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model UserModel {
+  id         BigInt @id @default(autoincrement())
+  name       String
+  email      String @unique
+  phone      String @unique
+  profession String
+  password   String
+
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+  applicationModels ApplicationModel[]
+
+  @@map("users")
+}
+
+model ApplicationModel {
+  id             BigInt    @id @default(autoincrement())
+  user           UserModel @relation(fields: [userId], references: [id])
+  userId         BigInt    @map("user_id")
+  position       String
+  company        String
+  url            String
+  resumeUrl      String    @map("resume_url")
+  coverLetterUrl String    @map("cover_letter_url")
+
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+  stages    StageModel[]
+
+  @@index([userId])
+  @@map("applications")
+}
+
+model StageModel {
+  id            BigInt           @id @default(autoincrement())
+  application   ApplicationModel @relation(fields: [applicationId], references: [id])
+  applicationId BigInt           @map("application_id")
+  title         String
+  description   String
+  type          StageType
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+}
+
+enum StageType {
+  INTERVIEW
+  ASSESSMENT
+  CULTURAL_FIT
+  GRUUP_DYNAMICS
+}
