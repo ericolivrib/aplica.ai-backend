@@ -5,7 +5,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model UserModel {
@@ -50,6 +50,8 @@ model StageModel {
   type          StageType
   createdAt     DateTime         @default(now()) @map("created_at")
   updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  @@map("stages")
 }
 
 enum StageType {
