@@ -19,8 +19,8 @@ const config: runtime.GetPrismaClientConfig = {
   "previewFeatures": [],
   "clientVersion": "7.1.0",
   "engineVersion": "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba",
-  "activeProvider": "sqlite",
-  "inlineSchema": "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n}\n\nmodel UserModel {\n  id         BigInt @id @default(autoincrement())\n  name       String\n  email      String @unique\n  phone      String @unique\n  profession String\n  password   String\n\n  createdAt         DateTime           @default(now()) @map(\"created_at\")\n  updatedAt         DateTime           @updatedAt @map(\"updated_at\")\n  applicationModels ApplicationModel[]\n\n  @@map(\"users\")\n}\n\nmodel ApplicationModel {\n  id             BigInt    @id @default(autoincrement())\n  user           UserModel @relation(fields: [userId], references: [id])\n  userId         BigInt    @map(\"user_id\")\n  position       String\n  company        String\n  url            String\n  resumeUrl      String    @map(\"resume_url\")\n  coverLetterUrl String    @map(\"cover_letter_url\")\n\n  createdAt DateTime     @default(now()) @map(\"created_at\")\n  updatedAt DateTime     @updatedAt @map(\"updated_at\")\n  stages    StageModel[]\n\n  @@index([userId])\n  @@map(\"applications\")\n}\n\nmodel StageModel {\n  id            BigInt           @id @default(autoincrement())\n  application   ApplicationModel @relation(fields: [applicationId], references: [id])\n  applicationId BigInt           @map(\"application_id\")\n  title         String\n  description   String\n  type          StageType\n  createdAt     DateTime         @default(now()) @map(\"created_at\")\n  updatedAt     DateTime         @updatedAt @map(\"updated_at\")\n}\n\nenum StageType {\n  INTERVIEW\n  ASSESSMENT\n  CULTURAL_FIT\n  GRUUP_DYNAMICS\n}\n",
+  "activeProvider": "postgresql",
+  "inlineSchema": "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel UserModel {\n  id         BigInt @id @default(autoincrement())\n  name       String\n  email      String @unique\n  phone      String @unique\n  profession String\n  password   String\n\n  createdAt         DateTime           @default(now()) @map(\"created_at\")\n  updatedAt         DateTime           @updatedAt @map(\"updated_at\")\n  applicationModels ApplicationModel[]\n\n  @@map(\"users\")\n}\n\nmodel ApplicationModel {\n  id             BigInt    @id @default(autoincrement())\n  user           UserModel @relation(fields: [userId], references: [id])\n  userId         BigInt    @map(\"user_id\")\n  position       String\n  company        String\n  url            String\n  resumeUrl      String    @map(\"resume_url\")\n  coverLetterUrl String    @map(\"cover_letter_url\")\n\n  createdAt DateTime     @default(now()) @map(\"created_at\")\n  updatedAt DateTime     @updatedAt @map(\"updated_at\")\n  stages    StageModel[]\n\n  @@index([userId])\n  @@map(\"applications\")\n}\n\nmodel StageModel {\n  id            BigInt           @id @default(autoincrement())\n  application   ApplicationModel @relation(fields: [applicationId], references: [id])\n  applicationId BigInt           @map(\"application_id\")\n  title         String\n  description   String\n  type          StageType\n  createdAt     DateTime         @default(now()) @map(\"created_at\")\n  updatedAt     DateTime         @updatedAt @map(\"updated_at\")\n}\n\nenum StageType {\n  INTERVIEW\n  ASSESSMENT\n  CULTURAL_FIT\n  GRUUP_DYNAMICS\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -37,10 +37,10 @@ async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Modul
 }
 
 config.compilerWasm = {
-  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_bg.sqlite.js"),
+  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_bg.postgresql.js"),
 
   getQueryCompilerWasmModule: async () => {
-    const { wasm } = await import("@prisma/client/runtime/query_compiler_bg.sqlite.wasm-base64.js")
+    const { wasm } = await import("@prisma/client/runtime/query_compiler_bg.postgresql.wasm-base64.js")
     return await decodeBase64AsWasm(wasm)
   }
 }

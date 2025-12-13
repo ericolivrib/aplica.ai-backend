@@ -554,6 +554,7 @@ export type ApplicationModelCreateOrConnectWithoutUserInput = {
 
 export type ApplicationModelCreateManyUserInputEnvelope = {
   data: Prisma.ApplicationModelCreateManyUserInput | Prisma.ApplicationModelCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type ApplicationModelUpsertWithWhereUniqueWithoutUserInput = {
@@ -1473,6 +1474,7 @@ export type ApplicationModelCreateManyArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many ApplicationModels.
    */
   data: Prisma.ApplicationModelCreateManyInput | Prisma.ApplicationModelCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1491,6 +1493,7 @@ export type ApplicationModelCreateManyAndReturnArgs<ExtArgs extends runtime.Type
    * The data used to create many ApplicationModels.
    */
   data: Prisma.ApplicationModelCreateManyInput | Prisma.ApplicationModelCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
