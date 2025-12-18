@@ -5,20 +5,21 @@ import { PrismaModule } from './prisma/prisma.module';
 import { LoggerModule } from 'nestjs-pino';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import loggerConfig from './config/logger.config';
+import serverConfig from './config/server.config';
 
 @Module({
   imports: [
     PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [loggerConfig],
+      load: [serverConfig, loggerConfig],
     }),
     LoggerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         pinoHttp: {
-          level: configService.get<string>('logger.level'),
-          transport: configService.get<boolean>('logger.pretty')
+          level: configService.getOrThrow<string>('logger.level'),
+          transport: configService.getOrThrow<boolean>('logger.pretty')
             ? {
                 target: 'pino-pretty',
                 options: {
